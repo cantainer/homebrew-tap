@@ -4,15 +4,15 @@ class Cantainer < Formula
   homepage "https://github.com/cantainer/cantainer"
   # A top-level URL so the formula loads everywhere; on macOS, depends_on :linux then refuses
   # with a clear message (cants need a Linux kernel) instead of failing to load.
-  url "https://github.com/cantainer/cantainer/releases/download/v0.0.22/cant-v0.0.22-x86_64-unknown-linux-musl.tar.gz"
-  version "0.0.22"
-  sha256 "f09184cb057c057ab6191c12797776d0e3133a3f8ecaf311a67e427b5c75da30"
+  url "https://github.com/cantainer/cantainer/releases/download/v0.0.23/cant-v0.0.23-x86_64-unknown-linux-musl.tar.gz"
+  version "0.0.23"
+  sha256 "05b99dcff58ab45039a83834139bcc6cd0f5a54e5069b0b9802af276d3aab4c1"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_linux do
     on_arm do
-      url "https://github.com/cantainer/cantainer/releases/download/v0.0.22/cant-v0.0.22-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e3d19b4f895ed25d9ba881f1e606108901eb5d5c8251287b94467374b4dd099a"
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.23/cant-v0.0.23-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6ce3b50fa568fcbb26eb6be94ca406ee8f732460b27e1911ba65e365da52536d"
     end
   end
 
@@ -20,9 +20,11 @@ class Cantainer < Formula
 
   def install
     bin.install "cant"
+    bin.install_symlink bin/"cant" => "canx"
     bash_completion.install "completions/cant.bash" => "cant"
-    zsh_completion.install "completions/_cant"
-    fish_completion.install "completions/cant.fish"
+    bash_completion.install "completions/canx.bash" => "canx"
+    zsh_completion.install "completions/_cant", "completions/_canx"
+    fish_completion.install "completions/cant.fish", "completions/canx.fish"
     man1.install Dir["man/*.1.gz"]
     doc.install "README.md", "CHANGELOG.md"
   end
