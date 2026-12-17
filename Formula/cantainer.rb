@@ -4,15 +4,15 @@ class Cantainer < Formula
   homepage "https://github.com/cantainer/cantainer"
   # A top-level URL so the formula loads everywhere; on macOS, depends_on :linux then refuses
   # with a clear message (cants need a Linux kernel) instead of failing to load.
-  url "https://github.com/cantainer/cantainer/releases/download/v0.0.44/cant-v0.0.44-x86_64-unknown-linux-musl.tar.gz"
-  version "0.0.44"
-  sha256 "b82c1d9c0fce0b7208de708b4ca7e940c612de962ddc4866e54719078a9bf64f"
+  url "https://github.com/cantainer/cantainer/releases/download/v0.0.45/cant-v0.0.45-x86_64-unknown-linux-musl.tar.gz"
+  version "0.0.45"
+  sha256 "8fa2540d965b7240247c87a03d67d52fec0de9371da3453cce846657d2b2a43a"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_linux do
     on_arm do
-      url "https://github.com/cantainer/cantainer/releases/download/v0.0.44/cant-v0.0.44-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "ebf540f7937dff862d5c6077cb1a00992c6cdb5c2ca93c0d04fcf63679ae84e7"
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.45/cant-v0.0.45-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "35bed3a6ebdff62a289a7c9d29bfe3139e8346ac6fc8da2297060daa1f72ff8f"
     end
   end
 
