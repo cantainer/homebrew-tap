@@ -2,21 +2,27 @@
 class Cantainer < Formula
   desc "Run every executable as a least-privilege capsule"
   homepage "https://github.com/cantainer/cantainer"
-  # A top-level URL so the formula loads everywhere; on macOS, depends_on :linux then refuses
-  # with a clear message (cants need a Linux kernel) instead of failing to load.
-  url "https://github.com/cantainer/cantainer/releases/download/v0.0.45/cant-v0.0.45-x86_64-unknown-linux-musl.tar.gz"
-  version "0.0.45"
-  sha256 "8fa2540d965b7240247c87a03d67d52fec0de9371da3453cce846657d2b2a43a"
+  # A top-level URL so the formula loads everywhere; Apple silicon Macs and Linux
+  # on arm replace it below.
+  url "https://github.com/cantainer/cantainer/releases/download/v0.0.46/cant-v0.0.46-x86_64-unknown-linux-musl.tar.gz"
+  sha256 "b35954164c68e98120fa65aa289e38217782bf52e3345481633f6bc95060e4b4"
   license any_of: ["MIT", "Apache-2.0"]
+
+  on_macos do
+    on_arm do
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.46/cant-v0.0.46-aarch64-apple-darwin.tar.gz"
+      sha256 "17cdc98bd3498f0356f28eb767ce3d9029d317436668073289b93948a6c22449"
+    end
+    depends_on arch: :arm64
+    depends_on macos: :sonoma
+  end
 
   on_linux do
     on_arm do
-      url "https://github.com/cantainer/cantainer/releases/download/v0.0.45/cant-v0.0.45-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "35bed3a6ebdff62a289a7c9d29bfe3139e8346ac6fc8da2297060daa1f72ff8f"
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.46/cant-v0.0.46-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7a3ba3e6f5038d564d9acbc777cd5e64ebaa2bb05c5e238c11b014be054c146b"
     end
   end
-
-  depends_on :linux
 
   def install
     bin.install "cant"
@@ -30,6 +36,8 @@ class Cantainer < Formula
   end
 
   test do
+    # Only the version: brew test runs in Homebrew's own macOS sandbox, where cant refuses to
+    # start a cant (it can't add its sandbox to another).
     assert_match version.to_s, shell_output("#{bin}/cant --version")
   end
 end
