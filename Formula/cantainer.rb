@@ -4,14 +4,14 @@ class Cantainer < Formula
   homepage "https://github.com/cantainer/cantainer"
   # A top-level URL so the formula loads everywhere; Apple silicon Macs and Linux
   # on arm replace it below.
-  url "https://github.com/cantainer/cantainer/releases/download/v0.0.56/cant-v0.0.56-x86_64-unknown-linux-musl.tar.gz"
-  sha256 "6f875d023d3826c8f0baa31ba481133fe2f5a4160368ab22e55a61273536477e"
+  url "https://github.com/cantainer/cantainer/releases/download/v0.0.57/cant-v0.0.57-x86_64-unknown-linux-musl.tar.gz"
+  sha256 "5c08a511fa0a0a5b8749cab5d7cdded12d38e90219c90e7cf3035e4dc9e35f44"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/cantainer/cantainer/releases/download/v0.0.56/cant-v0.0.56-aarch64-apple-darwin.tar.gz"
-      sha256 "db8cbe9aba09ecfae1b0ba8afc057c2de0598daecd7ee284c4206b8f87458d8c"
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.57/cant-v0.0.57-aarch64-apple-darwin.tar.gz"
+      sha256 "823200a9f890da3d3dbfbec04997fa86ceeac835987d987f697fb921f9f0eecc"
     end
     depends_on arch: :arm64
     depends_on macos: :sonoma
@@ -19,8 +19,8 @@ class Cantainer < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/cantainer/cantainer/releases/download/v0.0.56/cant-v0.0.56-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "1cbb350c1f5a4d4be3458b2821b9136b5eeeb1885c3ab9d6942893c337ae8162"
+      url "https://github.com/cantainer/cantainer/releases/download/v0.0.57/cant-v0.0.57-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "eab2c9dd02c44315ba9c5870dcdfdf430cbb4c804e5f28e87a73d4aeba0d5906"
     end
   end
 
